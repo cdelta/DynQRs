@@ -1,36 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title></title>
-
+    <meta charset="utf-8">
+    <title></title>
 </head>
 <body>
 
 <script>
-    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbyqAvyoJxACZ9EVS0uNg0J0i3Av74t74IN-Rm-gsrOy5bdnRKaJNQE_ewrBmEAkw84CuQ/exec";
-    
-    var url = document.location.href;
-    var k = url.substr(url.lastIndexOf("k=")+2);
-    
-    if(k){
-      fetch(AS_URL_BASE+'?k='+k)
-      .then(r => r.text())
-      .then((r) => {
+
+const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbyqAvyoJxACZ9EVS0uNg0J0i3Av74t74IN-Rm-gsrOy5bdnRKaJNQE_ewrBmEAkw84CuQ/exec";
+
+var url = new URL(document.location.href);
+
+// Obtener k de la URL
+var k = url.searchParams.get("k");
+
+if (k) {
+
+    // El valor de rm será igual a k
+    var rm = k;
+
+    fetch(AS_URL_BASE + '?k=' + encodeURIComponent(k))
+
+    .then(r => r.text())
+
+    .then((r) => {
+
         console.log(r);
-        //document.write(r);
-        if(r){
-          document.location.replace(r);
+
+        if (r) {
+
+            // URL de la encuesta KoboToolbox
+            var destino = new URL(r.trim());
+
+            // Pasar rm a KoboToolbox
+            destino.searchParams.set('d[rm]', rm);
+
+            // Redireccionar a la encuesta
+            document.location.replace(destino.toString());
+
         }
-      })
-      .catch(err => console.log(err))
-    }
 
-  </script>
+    })
 
+    .catch(err => console.log(err));
 
-   
-    
-  
+}
+
+</script>
+
 </body>
 </html>
